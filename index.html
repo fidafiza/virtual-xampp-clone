@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Virtual XAMPP Clone</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><span style="font-size:22px">🧡</span><b>Virtual XAMPP <span>Clone</span></b><span class="mu">Internal Apache · PHP simulator · MySQL simulator</span></header>
+<nav id="tabs"></nav>
+<main>
+<section id="t-panel">
+ <div class="card" id="svc"></div>
+ <div class="card"><b>Logs</b><pre id="log"></pre></div>
+</section>
+<section id="t-files" class="hide">
+ <div class="card"><div class="row" style="margin-bottom:10px"><button id="fup" class="pri">⬆ Upload files from computer</button><button id="backup">⬇ Export project backup</button><button id="restore">↥ Import project backup</button><input type="file" id="fpick" multiple hidden accept=".php,.html,.htm,.css,.js,.txt,.json,.md"><input type="file" id="restorepick" hidden accept=".json"></div><div class="mu" style="margin-bottom:8px">Virtual htdocs — files are stored inside this clone in your browser. No real XAMPP folder connection is needed.</div><div class="files" id="flist"></div>
+ <div class="row" style="margin-bottom:8px"><input id="fname" style="flex:1" placeholder="filename.php"><button id="fnew">New</button><button id="fdel">Delete</button><button class="pri" id="fsave">Save</button></div>
+ <textarea id="fedit" spellcheck="false"></textarea></div>
+</section>
+<section id="t-browser" class="hide">
+ <div class="card"><div class="row" style="margin-bottom:8px"><span class="mu">virtual-localhost/</span><input id="url" style="flex:1;min-width:120px" value="index.php"><button class="pri" id="go">Go</button></div>
+ <iframe id="frame" sandbox="allow-scripts allow-forms"></iframe></div>
+</section>
+<section id="t-db" class="hide">
+ <div class="card"><b>Virtual phpMyAdmin (MySQL simulator)</b>
+ <textarea id="sql" style="min-height:90px;margin:8px 0" spellcheck="false">CREATE TABLE users (id, name, email);
+INSERT INTO users (name, email) VALUES ('Ayesha', 'a@example.com');
+SELECT * FROM users;</textarea>
+ <button class="pri" id="runsql">Run (statements split by ;)</button></div>
+ <div class="card"><b>Tables</b><div id="dbv" class="scroll"></div></div>
+ <div class="card"><b>Result</b><div id="res" class="scroll"></div></div>
+</section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
